@@ -1,0 +1,13 @@
+{
+ "srm_p": 0.33887923920748797,
+ "city_p": 0.4924894781041237,
+ "n_free": 21098,
+ "n_control": 20902,
+ "forecast_model": "log",
+ "unit_before_store": 48.70962650035784,
+ "breakeven_orders_per_store_night": 47.21859240663862,
+ "orders_per_store_night": 32.74888392857143,
+ "night_loss_8wk": -631513.4295999999,
+ "day_cm_8wk": 14030313.7592,
+ "refunds_night": 378998.28
+}

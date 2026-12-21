@@ -1,0 +1,10 @@
+,step,n
+0,raw,340249
+1,after dedup,336547
+2,after test removal,335647
+3,delivered orders,316981
+4,duplicate test rows (within dups),17
+5,test rows after dedup,900
+6,non-canonical city rows,102359
+7,refund rows (clean),10005
+8,cancelled rows (clean),8661

@@ -1,0 +1,10 @@
+streamlit
+pandas
+pyarrow
+duckdb
+plotly
+anthropic
+numpy
+scipy
+matplotlib
+reportlab

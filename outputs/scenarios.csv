@@ -1,0 +1,6 @@
+scenario,night_orders,variable_cm,store_cost,night_cm
+As is (half free),29343,1429287,2060800,-631513
+Free delivery for all,31362,1168484,2060800,-892316
+"Rs 25 fee for all, 4 cities",27305,1692534,2060800,-368266
+"Rs 25 fee, Bengaluru + Mumbai only",17678,1093905,1030400,63505
+Stop nights,0,0,0,0
