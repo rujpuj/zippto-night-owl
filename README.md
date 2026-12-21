@@ -9,7 +9,7 @@ This repository contains the analysis, source SQL, Streamlit dashboard, and gene
 - [Full report (PDF)](outputs/report.pdf): cleaning decisions, all 12 answers with SQL, unit economics, experiment readout, forecast, bonus analyses, and AI judgment.
 - [One-page CFO memo (PDF)](outputs/cfo_memo.pdf): decision, evidence, scenarios, and risks.
 - [12-answer table](outputs/answers.md)
-- [Dashboard source](app.py). A live hosted dashboard link is not configured yet.
+- [Live dashboard](https://zippto-night-owl-2.streamlit.app/) · [Dashboard source](app.py)
 
 ## Main results
 
@@ -47,6 +47,8 @@ streamlit run app.py
 - Night store cost is allocated across each enabled store's orders for each launch-period night. The raw data check finds **all 16 enabled stores active on all 56 nights (896 store-nights)**, so there are no zero-order store-nights in this dataset to carry a standalone charge.
 - The 4-week forecast is an operational baseline, not a causal estimate. It assumes the observed policy continues and does not model holidays or a policy change.
 
-## Before sharing publicly
+## Public links
 
-The project brief asks for a public GitHub repository and a public report URL. The report and code are ready in this folder, but no GitHub remote or hosted dashboard URL is set here. Publish this directory as the repository root and replace the dashboard note above with the deployed Streamlit / BI URL once hosted.
+- [GitHub repository](https://github.com/rujpuj/zippto-night-owl)
+- [Live dashboard](https://zippto-night-owl-2.streamlit.app/)
+- [Full report (PDF)](outputs/report.pdf)
