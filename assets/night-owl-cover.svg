@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="440" viewBox="0 0 1440 440" role="img" aria-labelledby="title desc">
+  <title id="title">Zippto Night Owl</title>
+  <desc id="desc">A midnight city skyline and an economics chart introduce the Zippto Night Owl analysis.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset=".58" stop-color="#1c293a"/>
+      <stop offset="1" stop-color="#402b37"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff796c" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ff796c" stop-opacity=".6"/>
+    </linearGradient>
+    <pattern id="stars" width="96" height="84" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="18" r="1.4" fill="#f7f3ea" opacity=".75"/>
+      <circle cx="65" cy="54" r="1" fill="#f4c96b" opacity=".65"/>
+      <path d="M39 9v8M35 13h8" stroke="#f7f3ea" stroke-width="1" opacity=".45"/>
+    </pattern>
+  </defs>
+  <rect width="1440" height="440" rx="28" fill="url(#sky)"/>
+  <rect width="1440" height="440" rx="28" fill="url(#stars)" opacity=".72"/>
+  <circle cx="1225" cy="92" r="48" fill="#f4c96b" opacity=".12"/>
+  <circle cx="1225" cy="92" r="32" fill="#f4c96b" opacity=".9"/>
+  <circle cx="1241" cy="80" r="31" fill="#202a3b"/>
+  <path d="M0 327h1440v113H0z" fill="#101722" opacity=".85"/>
+  <g fill="#263449">
+    <path d="M896 327V203h74v124zm91 0V242h62v85zm78 0V177h91v150zm105 0V221h58v106zm72 0V195h76v132zm93 0V235h55v92z"/>
+  </g>
+  <g fill="#f4c96b" opacity=".72">
+    <path d="M916 224h9v12h-9zm24 0h9v12h-9zm-24 27h9v12h-9zm24 0h9v12h-9zm146-40h10v14h-10zm25 0h10v14h-10zm-25 29h10v14h-10zm25 0h10v14h-10zm84-4h8v12h-8zm22 0h8v12h-8zm-22 25h8v12h-8zm22 0h8v12h-8z"/>
+  </g>
+  <path d="M0 327h1440" stroke="url(#glow)" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="84" y="76" fill="#f4c96b" font-size="18" font-weight="700" letter-spacing="5">ZIPPTO  /  BUSINESS DEEP DIVE</text>
+    <text x="80" y="175" fill="#f7f3ea" font-size="68" font-weight="700" letter-spacing="-2">Night Owl</text>
+    <text x="84" y="224" fill="#c5cfdd" font-size="26">Do midnight orders build a habit</text>
+    <text x="84" y="260" fill="#c5cfdd" font-size="26">or burn cash?</text>
+    <rect x="84" y="294" width="350" height="44" rx="22" fill="#ff796c"/>
+    <text x="108" y="323" fill="#171923" font-size="16" font-weight="700" letter-spacing="1.5">16 WEEKS  ·  4 CITIES  ·  1 DECISION</text>
+    <text x="1010" y="382" fill="#f7f3ea" font-size="17" font-weight="700">00:00—04:00 IST</text>
+    <text x="1010" y="408" fill="#aab6c8" font-size="14">THE NIGHT SHIFT, IN RUPEES</text>
+  </g>
+  <g transform="translate(1010 272)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 46h262" stroke="#526074" stroke-width="1"/>
+    <path d="M0 13 42 22 81 18 122 36 164 25 204 43 255 51" stroke="#ff796c" stroke-width="4"/>
+    <path d="M0 13 42 22 81 18 122 36 164 25 204 43 255 51" stroke="#ff796c" stroke-width="12" opacity=".1"/>
+    <circle cx="0" cy="13" r="5" fill="#f4c96b" stroke="none"/>
+    <circle cx="122" cy="36" r="5" fill="#f4c96b" stroke="none"/>
+    <circle cx="255" cy="51" r="5" fill="#f4c96b" stroke="none"/>
+  </g>
+</svg>

@@ -1,54 +1,125 @@
-# Zippto Night Owl
+<p align="center">
+  <img src="assets/night-owl-cover.svg" alt="Zippto Night Owl: a 16-week, four-city analysis of the midnight shift" width="100%">
+</p>
 
-**Decision in one line:** the current midnight to 4 AM service loses money on a fully loaded basis. Night orders average **Rs -21.52 contribution per order** versus **Rs 97.17 by day**; free delivery increases night frequency but reduces total variable contribution per assigned user.
+<p align="center">
+  <a href="https://zippto-night-owl-2.streamlit.app/"><strong>OPEN THE LIVE DASHBOARD ↗</strong></a>
+  &nbsp; · &nbsp;
+  <a href="outputs/report.pdf">Read the full report</a>
+  &nbsp; · &nbsp;
+  <a href="outputs/cfo_memo.pdf">Read the CFO memo</a>
+</p>
 
-This repository contains the analysis, source SQL, Streamlit dashboard, and generated report for the 16-week Night Owl dataset. The analysis window starts on **28 September 2026**; all night/day classification uses IST after timestamp normalization.
+## The decision, in one minute
 
-## Review the findings
+**Night Owl is buying demand at a loss.** Since launch, each 00:00–04:00 order contributes **Rs -21.52**, while a day order contributes **Rs 97.17** after rider, packaging and allocated night-store costs.
 
-- [Full report (PDF)](outputs/report.pdf): cleaning decisions, all 12 answers with SQL, unit economics, experiment readout, forecast, bonus analyses, and AI judgment.
-- [One-page CFO memo (PDF)](outputs/cfo_memo.pdf): decision, evidence, scenarios, and risks.
-- [12-answer table](outputs/answers.md)
-- [Live dashboard](https://zippto-night-owl-2.streamlit.app/) · [Dashboard source](app.py)
+Growth has a point: free delivery lifted night orders per assigned user by **14.85%**. But the perk did not produce a clear conversion or AOV lift, and total variable contribution fell **Rs 7.47 per assigned user**. More orders arrived; better economics did not.
 
-## Main results
+> **Recommendation:** stop blanket free delivery. Test a paid night offer in Bengaluru and Mumbai, and use a hard after-refund break-even gate before expanding. Hyderabad and Gurugram have the weakest night contribution per order.
 
-| Measure | Result |
-| --- | ---: |
-| Clean delivered orders, all 16 weeks | 316,981 |
-| Night share since launch | 16.89% |
-| Night / day AOV | Rs 475.08 / Rs 575.30 |
-| Night / day on-time | 80.31% / 66.58% |
-| Night / day contribution per order | Rs -21.52 / Rs 97.17 |
-| Night repeat rate | 85.72% |
-| Night refunds as share of GMV | 2.719% |
-| Free delivery effect on night orders per assigned user | +14.85% (95% CI for absolute difference: +0.067 to +0.126 orders/user) |
+| Night orders / user | Night conversion | Night CM / order | Day CM / order |
+|:---:|:---:|:---:|:---:|
+| **0.747** free vs **0.650** control | **21.5%** free vs **21.2%** control | **Rs -21.52** | **Rs 97.17** |
 
-The experiment's free-delivery arm is not an unqualified win: total variable contribution is Rs 7.47 lower per assigned user (95% CI Rs -13.77 to Rs -1.16), while day-order frequency and night AOV show no clear change. See the report for the full experiment table, balance checks, adjusted estimates, and weekly novelty pattern.
+The experiment is randomized. Its conversion difference is small and uncertain; the frequency lift is statistically clear, but it fades through the launch weeks. See the [experiment readout](#the-experiment-demand-is-up-margin-is-down) for confidence intervals and balance checks.
 
-## Reproduce locally
+## Explore the work
 
-From this directory, install the packages in `requirements.txt`, then run:
+| Start here | What you get |
+|---|---|
+| [Live dashboard](https://zippto-night-owl-2.streamlit.app/) | Filter orders by city, hour band, week and experiment group; open order-level detail. |
+| [Full analysis (PDF)](outputs/report.pdf) | Data-quality audit, all 12 answers with SQL, unit economics, experiment, forecast and AI judgment. |
+| [CFO memo (PDF)](outputs/cfo_memo.pdf) | One-page decision, evidence, scenarios and risks. |
+| [12 questions and queries](outputs/answers.md) | Every requested answer paired with the SQL that produced it. |
+| [SQL source](sql/) · [Dashboard source](app.py) · [Analysis source](analysis.py) | The work behind the outputs. |
+
+## The economics
+
+The headline margin uses the cost-sheet definition:
 
 ```text
+Contribution per order
+= 22% × (GMV − discount) + delivery fee
+  − rider cost by hour − Rs 7 packaging − allocated night-store cost
+```
+
+Store cost is Rs 2,300 for each night-enabled store per night, allocated over that store-night's orders. The data contains **16 enabled stores × 56 launch nights = 896 active store-nights**; all 896 had orders. Refunds are shown separately, not deducted in the headline margin. A conservative after-refund sensitivity is included in the report.
+
+| Since launch | Night | Day |
+|---|---:|---:|
+| Share of delivered orders | 16.89% | 83.11% |
+| Average GMV / order | Rs 475.08 | Rs 575.30 |
+| On-time | 80.31% | 66.58% |
+| Refunds / GMV | 2.719% | 1.810% |
+| Contribution / order | **Rs -21.52** | **Rs 97.17** |
+
+On-time rates use each order's own promised minutes. Night promises are shorter, so the raw percentages are not a like-for-like speed comparison.
+
+## Data quality, made visible
+
+The cleaning rules are explicit and the counts are reproducible in `sql/01_clean.sql`.
+
+| Planted issue | Rows affected | Treatment |
+|---|---:|---|
+| Duplicate `(order_id, status)` rows | 3,702 removed | Keep one row per order and status. |
+| UTC timestamps marked with `Z` | 102,224 | Add 5h30m before assigning IST hour, day or launch window. |
+| Non-canonical city labels | 102,359 | Resolve city through the store master using `store_id`. |
+| Test orders | 917 raw; 900 after deduplication | Exclude from customer economics. |
+| Refund rows | 10,005 clean rows | Join refunded value back to the parent order; do not treat a refund as demand. |
+| Cancelled rows | 8,661 clean rows | Exclude; the analysis unit is a delivered order. |
+
+The final clean file has **316,981 delivered orders** across all 16 weeks. Night is the half-open window **00:00–04:00 IST**. Launch analysis begins **28 September 2026 at 00:00 IST**.
+
+## The experiment: demand is up, margin is down
+
+Users were randomly assigned to free night delivery or control. Assignment counts are balanced (21,098 vs 20,902); city mix is balanced. Pre-launch ordering is also similar, though signup date has a small imbalance, so the report includes adjusted estimates.
+
+- **Night orders per assigned user:** +0.0966 (95% CI 0.0670 to 0.1262), or **+14.85%** vs control.
+- **Night conversion:** +0.35 percentage points (95% CI -0.43 to +1.14 pp); not statistically clear.
+- **Night AOV:** no clear difference.
+- **Total variable contribution per user:** **Rs -7.47** vs control (95% CI Rs -13.77 to Rs -1.16).
+- **Novelty:** the extra-order lift declines week by week and is near zero by week 8.
+
+Per-order and per-converter figures are conditional on ordering, so treat them as descriptive. The experiment table reports p-values and 95% confidence intervals; the adjusted readout accounts for signup date, city and pre-launch orders.
+
+## Forecast and extra questions
+
+The bonus analysis asks whether night users also order more during the day: the observational comparison finds no persuasive spillover. The four-week daily forecast uses a day-of-week pattern and log trend; its 28-day holdout WAPE is **8.3%**. Because that same holdout helped choose the model, the reported error is optimistic. Holidays and policy changes are not modeled.
+
+## Reproduce it
+
+Python 3.11 or newer is recommended. From the repository root:
+
+```bash
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# macOS / Linux:      source .venv/bin/activate
+python -m pip install -r requirements.txt
 python analysis.py
 python verify.py
 python report.py
 streamlit run app.py
 ```
 
-`analysis.py` rebuilds the cleaned order file and tables under `outputs/`. `verify.py` independently recomputes a subset of the headline answers in pandas. `report.py` turns the generated tables into the two PDFs. The dashboard reads the cleaned Parquet file and generated experiment / forecast outputs.
+`analysis.py` rebuilds the clean Parquet file and analysis tables. `verify.py` independently recomputes five headline answers in pandas. `report.py` generates the report and memo PDFs. The dashboard reads the included clean data and generated experiment / forecast outputs.
 
-## Definitions that matter
+## Repository map
 
-- Night is the half-open local-time window **00:00-04:00 IST**. UTC rows marked with a trailing `Z` are shifted by 5 hours 30 minutes before deriving hour, launch date, or week.
-- A delivered order is the analysis unit. Duplicate `(order_id, status)` rows are collapsed, test rows are removed, and refund rows are linked back to their parent order.
-- Contribution is `22% x (GMV - discount) + delivery fee - rider cost by hour - Rs 7 packaging - allocated night-store cost`. Refunds are separately reported; the headline contribution does not subtract refunded GMV. The report shows a conservative after-refund view as a sensitivity.
-- Night store cost is allocated across each enabled store's orders for each launch-period night. The raw data check finds **all 16 enabled stores active on all 56 nights (896 store-nights)**, so there are no zero-order store-nights in this dataset to carry a standalone charge.
-- The 4-week forecast is an operational baseline, not a causal estimate. It assumes the observed policy continues and does not model holidays or a policy change.
+| Path | Contents |
+|---|---|
+| `data/` | Raw assignment data, cost sheets and cleaned orders. |
+| `sql/` | Cleaning pipeline and the 12 answer queries. |
+| `outputs/` | Answer table, audit tables, economics, experiment, forecast, charts and PDFs. |
+| `app.py` | Filterable Streamlit dashboard, drill-down and optional “Ask the data” panel. |
+| `analysis.py` | Reproducible analysis and bonus work. |
+| `verify.py` | Independent arithmetic check of selected headline results. |
+| `report.py` | Styled PDF report and one-page memo builder. |
 
-## Public links
+## AI judgment
 
-- [GitHub repository](https://github.com/rujpuj/zippto-night-owl)
-- [Live dashboard](https://zippto-night-owl-2.streamlit.app/)
-- [Full report (PDF)](outputs/report.pdf)
+AI helped draft SQL, analysis code, charts and the dashboard. The numbers were checked against an independent pandas recomputation and against the data definitions. One real mistake caught during review: a lift calculation divided by a negative control margin, making a large deterioration look like a positive lift. The sign convention was corrected and documented in the report.
+
+---
+
+<p align="center"><sub>Zippto Night Owl · 16 weeks · 4 cities · all amounts in Indian rupees</sub></p>
