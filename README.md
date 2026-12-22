@@ -104,6 +104,20 @@ streamlit run app.py
 
 `analysis.py` rebuilds the clean Parquet file and analysis tables. `verify.py` independently recomputes five headline answers in pandas. `report.py` generates the report and memo PDFs. The dashboard reads the included clean data and generated experiment / forecast outputs.
 
+### Enable “Ask the data”
+
+The chat panel uses Anthropic’s Claude Messages API to draft a single read-only DuckDB query over the cleaned orders table. The query is checked before execution, and DuckDB external file access is disabled. You need an Anthropic API key with API credits; the dashboard and other tabs work without one.
+
+**Run locally:** copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml`, replace the placeholder with your key, then start the app with `streamlit run app.py`. The local secrets file is ignored by Git. You can also enter the key in the password field inside the chat tab; that value is used only for that session.
+
+**Enable on Streamlit Community Cloud:** open the app’s settings, choose **Secrets**, and add:
+
+```toml
+ANTHROPIC_API_KEY = "sk-ant-your-real-key"
+```
+
+Save the setting and restart/reboot the app if prompted. Do not put a real key in this repository, README, screenshots, or issue reports. The app uses the `claude-sonnet-5` model ID.
+
 ## Repository map
 
 | Path | Contents |
@@ -111,7 +125,7 @@ streamlit run app.py
 | `data/` | Raw assignment data, cost sheets and cleaned orders. |
 | `sql/` | Cleaning pipeline and the 12 answer queries. |
 | `outputs/` | Answer table, audit tables, economics, experiment, forecast, charts and PDFs. |
-| `app.py` | Filterable Streamlit dashboard, drill-down and optional “Ask the data” panel. |
+| `app.py` | Filterable Streamlit dashboard, drill-down and Anthropic-powered “Ask the data” panel. |
 | `analysis.py` | Reproducible analysis and bonus work. |
 | `verify.py` | Independent arithmetic check of selected headline results. |
 | `report.py` | Styled PDF report and one-page memo builder. |

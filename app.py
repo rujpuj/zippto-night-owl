@@ -1,5 +1,3 @@
-import os
-
 import duckdb
 import pandas as pd
 import plotly.express as px
@@ -218,7 +216,10 @@ with t3:
 with t4:
     st.markdown("<div class='section-kicker'>A careful analyst, on call</div><h2>Ask the data</h2>", unsafe_allow_html=True)
     st.markdown("<div class='note-card'>Ask a question about cleaned, delivered orders. The answer includes the SQL used, so you can inspect the logic.</div>", unsafe_allow_html=True)
-    key = st.secrets.get("ANTHROPIC_API_KEY") if os.path.exists(".streamlit/secrets.toml") else None
+    try:
+        key = st.secrets.get("ANTHROPIC_API_KEY")
+    except (FileNotFoundError, KeyError):
+        key = None
     key = key or st.text_input("Anthropic API key", type="password", help="Used for this request only; add it to Streamlit secrets when deploying.")
     q = st.text_input("Question", "Which city has the weakest night contribution per order?")
     if st.button("Ask Night Owl", type="primary") and key:
@@ -226,7 +227,7 @@ with t4:
             import anthropic
             schema = ", ".join(f"{c} {t}" for c, t in o.dtypes.astype(str).items())
             response = anthropic.Anthropic(api_key=key).messages.create(
-                model="claude-sonnet-5-5", max_tokens=2000,
+                model="claude-sonnet-5", max_tokens=2000,
                 system=f"Return only one DuckDB SELECT, no markdown. Table orders({schema}). Delivered, cleaned orders; times IST; night=is_night; launch=since_launch; cm=contribution margin in Rs; refund_gmv=refunded value. Never use external files or functions.",
                 messages=[{"role": "user", "content": q}],
             )
