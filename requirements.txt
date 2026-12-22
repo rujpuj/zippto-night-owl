@@ -4,6 +4,7 @@ pyarrow
 duckdb
 plotly
 anthropic
+google-genai
 numpy
 scipy
 matplotlib

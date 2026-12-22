@@ -106,17 +106,21 @@ streamlit run app.py
 
 ### Enable “Ask the data”
 
-The chat panel uses Anthropic’s Claude Messages API to draft a single read-only DuckDB query over the cleaned orders table. The query is checked before execution, and DuckDB external file access is disabled. You need an Anthropic API key with API credits; the dashboard and other tabs work without one.
+The chat panel can use Google Gemini Flash or Anthropic Claude to draft a single read-only DuckDB query over the cleaned orders table. The query is checked before execution, and DuckDB external file access is disabled. **Gemini Flash is selected by default** and Google currently lists it in the Gemini API free tier. Free-tier quotas apply and may vary by account or location. Google’s free-tier terms say submitted content may be used to improve its services, so avoid sending sensitive data. The Anthropic option still requires available API credits.
 
-**Run locally:** copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml`, replace the placeholder with your key, then start the app with `streamlit run app.py`. The local secrets file is ignored by Git. You can also enter the key in the password field inside the chat tab; that value is used only for that session.
+**Get a Gemini key:** create an API key in [Google AI Studio](https://aistudio.google.com/app/apikey). Choose an eligible free-tier project; free access and quotas can vary. The app uses `gemini-3.8-flash`.
 
-**Enable on Streamlit Community Cloud:** open the app’s settings, choose **Secrets**, and add:
+**Run locally:** copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml`, add your key, then start the app with `streamlit run app.py`. The local secrets file is ignored by Git. You can instead enter a key in the password field inside the chat tab; that value is used only for that session.
+
+**Enable on Streamlit Community Cloud:** open the app’s settings, choose **Secrets**, and add the provider you plan to use:
 
 ```toml
+GEMINI_API_KEY = "your-google-ai-studio-key"
+# Optional if you also want to use the paid Anthropic choice:
 ANTHROPIC_API_KEY = "sk-ant-your-real-key"
 ```
 
-Save the setting and restart/reboot the app if prompted. Do not put a real key in this repository, README, screenshots, or issue reports. The app uses the `claude-sonnet-5` model ID.
+Save the setting and restart/reboot the app if prompted. Do not put a real key in this repository, README, screenshots, or issue reports. The dashboard and other tabs work without either key.
 
 ## Repository map
 
@@ -125,7 +129,7 @@ Save the setting and restart/reboot the app if prompted. Do not put a real key i
 | `data/` | Raw assignment data, cost sheets and cleaned orders. |
 | `sql/` | Cleaning pipeline and the 12 answer queries. |
 | `outputs/` | Answer table, audit tables, economics, experiment, forecast, charts and PDFs. |
-| `app.py` | Filterable Streamlit dashboard, drill-down and Anthropic-powered “Ask the data” panel. |
+| `app.py` | Filterable Streamlit dashboard, drill-down and Gemini / Anthropic “Ask the data” panel. |
 | `analysis.py` | Reproducible analysis and bonus work. |
 | `verify.py` | Independent arithmetic check of selected headline results. |
 | `report.py` | Styled PDF report and one-page memo builder. |

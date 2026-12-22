@@ -216,22 +216,41 @@ with t3:
 with t4:
     st.markdown("<div class='section-kicker'>A careful analyst, on call</div><h2>Ask the data</h2>", unsafe_allow_html=True)
     st.markdown("<div class='note-card'>Ask a question about cleaned, delivered orders. The answer includes the SQL used, so you can inspect the logic.</div>", unsafe_allow_html=True)
+    provider = st.selectbox("AI model", ["Gemini Flash · free tier", "Claude Sonnet · Anthropic"])
+    secret_name = "GEMINI_API_KEY" if provider.startswith("Gemini") else "ANTHROPIC_API_KEY"
     try:
-        key = st.secrets.get("ANTHROPIC_API_KEY")
+        key = st.secrets.get(secret_name)
     except (FileNotFoundError, KeyError):
         key = None
-    key = key or st.text_input("Anthropic API key", type="password", help="Used for this request only; add it to Streamlit secrets when deploying.")
+    provider_label = "Google AI Studio" if provider.startswith("Gemini") else "Anthropic"
+    key = key or st.text_input(f"{provider_label} API key", type="password", help="Used for this request only; add it to Streamlit secrets when deploying.")
+    if provider.startswith("Gemini"):
+        st.caption("Gemini’s free tier has usage limits. Google’s free-tier terms may use submitted content to improve its services.")
     q = st.text_input("Question", "Which city has the weakest night contribution per order?")
-    if st.button("Ask Night Owl", type="primary") and key:
+    if st.button("Ask Night Owl", type="primary"):
         try:
-            import anthropic
+            if not key:
+                st.error(f"Add a {provider_label} API key in Streamlit Secrets or the password field above.")
+                st.stop()
             schema = ", ".join(f"{c} {t}" for c, t in o.dtypes.astype(str).items())
-            response = anthropic.Anthropic(api_key=key).messages.create(
-                model="claude-sonnet-5", max_tokens=2000,
-                system=f"Return only one DuckDB SELECT, no markdown. Table orders({schema}). Delivered, cleaned orders; times IST; night=is_night; launch=since_launch; cm=contribution margin in Rs; refund_gmv=refunded value. Never use external files or functions.",
-                messages=[{"role": "user", "content": q}],
-            )
-            sql = "".join(b.text for b in response.content if b.type == "text").replace("```sql", "").replace("```", "").strip()
+            system_prompt = f"Return only one DuckDB SELECT, no markdown. Table orders({schema}). Delivered, cleaned orders; times IST; night=is_night; launch=since_launch; cm=contribution margin in Rs; refund_gmv=refunded value. Never use external files or functions."
+            if provider.startswith("Gemini"):
+                from google import genai
+                from google.genai import types
+                response = genai.Client(api_key=key).models.generate_content(
+                    model="gemini-3.8-flash",
+                    contents=f"{system_prompt}\n\nQuestion: {q}",
+                    config=types.GenerateContentConfig(max_output_tokens=1200),
+                )
+                sql = (response.text or "").replace("```sql", "").replace("```", "").strip()
+            else:
+                import anthropic
+                response = anthropic.Anthropic(api_key=key).messages.create(
+                    model="claude-sonnet-5", max_tokens=1200,
+                    system=system_prompt,
+                    messages=[{"role": "user", "content": q}],
+                )
+                sql = "".join(b.text for b in response.content if b.type == "text").replace("```sql", "").replace("```", "").strip()
             con = duckdb.connect(config={"enable_external_access": False})
             con.register("orders", o)
             statements = con.extract_statements(sql)
