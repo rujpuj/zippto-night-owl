@@ -237,11 +237,12 @@ with t4:
             if provider.startswith("Gemini"):
                 from google import genai
                 from google.genai import types
-                response = genai.Client(api_key=key).models.generate_content(
-                    model="gemini-3.8-flash",
-                    contents=f"{system_prompt}\n\nQuestion: {q}",
-                    config=types.GenerateContentConfig(max_output_tokens=1200),
-                )
+                with genai.Client(api_key=key) as client:
+                    response = client.models.generate_content(
+                        model="gemini-3.8-flash",
+                        contents=f"{system_prompt}\n\nQuestion: {q}",
+                        config=types.GenerateContentConfig(max_output_tokens=1200),
+                    )
                 sql = (response.text or "").replace("```sql", "").replace("```", "").strip()
             else:
                 import anthropic
