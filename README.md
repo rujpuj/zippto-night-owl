@@ -8,6 +8,8 @@
   <a href="outputs/report.pdf">Read the full report</a>
   &nbsp; · &nbsp;
   <a href="outputs/cfo_memo.pdf">Read the CFO memo</a>
+  &nbsp; · &nbsp;
+  <a href="outputs/20_minute_walkthrough.pdf">20-minute walkthrough</a>
 </p>
 
 ## The decision, in one minute
@@ -31,6 +33,8 @@ The experiment is randomized. Its conversion difference is small and uncertain; 
 | [Live dashboard](https://zippto-night-owl-2.streamlit.app/) | Filter orders by city, hour band, week and experiment group; open order-level detail. |
 | [Full analysis (PDF)](outputs/report.pdf) | Data-quality audit, all 12 answers with SQL, unit economics, experiment, forecast and AI judgment. |
 | [CFO memo (PDF)](outputs/cfo_memo.pdf) | One-page decision, evidence, scenarios and risks. |
+| [20-minute walkthrough (PDF)](outputs/20_minute_walkthrough.pdf) | Timed presenter script covering the code, data model, cleaning, economics, experiment, charts and AI panel. Includes demo cues and backup questions. |
+| [Walkthrough script (Markdown)](walkthrough_20_min.md) | Editable talk track and run of show. |
 | [12 questions and queries](outputs/answers.md) | Every requested answer paired with the SQL that produced it. |
 | [SQL source](sql/) · [Dashboard source](app.py) · [Analysis source](analysis.py) | The work behind the outputs. |
 
@@ -133,6 +137,7 @@ Save the setting and restart/reboot the app if prompted. Do not put a real key i
 | `analysis.py` | Reproducible analysis and bonus work. |
 | `verify.py` | Independent arithmetic check of selected headline results. |
 | `report.py` | Styled PDF report and one-page memo builder. |
+| `walkthrough_20_min.py` | Builds the timed walkthrough PDF and editable script. |
 
 ## AI judgment
 
